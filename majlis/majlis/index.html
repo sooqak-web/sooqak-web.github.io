@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مجلس الذكاء — سؤال واحد ونقاش بين النماذج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#22306e; --navy2:#1a2454; --gold:#e0a51a; --bg:#eef1f7; --card:#ffffff;
+  --text:#20263b; --muted:#6b7280; --line:#e3e7f0; --ok:#15803d; --bad:#b91c1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 60px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 14px;border-radius:0 0 18px 18px;box-shadow:0 2px 10px rgba(20,30,70,.25)}
+header .bar{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:0 auto}
+header h1{font-size:1.45rem;font-weight:800}
+header p{font-size:.85rem;opacity:.85;margin-top:2px}
+.gear{background:rgba(255,255,255,.14);border:none;color:#fff;font-size:1.3rem;width:44px;height:44px;border-radius:12px;cursor:pointer;flex-shrink:0}
+.gear:active{background:rgba(255,255,255,.28)}
+.notice{background:#fff8e6;border:1px solid #f0d68a;color:#7a5b00;border-radius:14px;padding:12px 14px;margin:16px 0;font-size:.92rem;display:none}
+.notice.show{display:block}
+.notice button{background:var(--gold);border:none;color:#1f2937;font-weight:700;font-family:inherit;padding:7px 16px;border-radius:10px;cursor:pointer;margin-top:8px;font-size:.9rem}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:16px;box-shadow:0 1px 4px rgba(20,30,70,.06)}
+.ask textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:1rem;min-height:90px;resize:vertical;outline:none}
+.ask textarea:focus{border-color:var(--navy)}
+.ask .row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.btn{background:var(--navy);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:1rem;padding:11px 22px;border-radius:12px;cursor:pointer;flex:1}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:active:not(:disabled){background:var(--navy2)}
+.hint{font-size:.8rem;color:var(--muted)}
+.status{text-align:center;color:var(--muted);font-size:.9rem;margin:14px 0;display:none}
+.status.show{display:block}
+.round-title{font-weight:800;color:var(--navy);margin:22px 2px 10px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.round-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(20,30,70,.06);border-top:4px solid var(--navy)}
+.card .who{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.card .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.card .name{font-weight:800}
+.card .model{font-size:.72rem;color:var(--muted);background:var(--bg);border-radius:8px;padding:1px 8px}
+.card .body{white-space:pre-wrap;font-size:.96rem;overflow-wrap:anywhere}
+.card.loading .body{color:var(--muted)}
+.spinner{display:inline-block;width:16px;height:16px;border:2.5px solid var(--line);border-top-color:var(--navy);border-radius:50%;animation:spin 1s linear infinite;vertical-align:-3px;margin-left:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card.error{border-top-color:var(--bad)}
+.card.error .body{color:var(--bad)}
+.summary{border:2px solid var(--gold);background:#fffdf4;border-top:4px solid var(--gold)}
+.summary .name{color:#8a6508}
+.copybtn{background:none;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.8rem;color:var(--navy);padding:4px 12px;cursor:pointer;margin-top:10px}
+dialog{border:none;border-radius:18px;padding:0;max-width:440px;width:calc(100% - 28px);max-height:86vh;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(15,20,45,.5)}
+.dlg-head{background:var(--navy);color:#fff;padding:14px 18px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.dlg-head button{background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer}
+.dlg-body{padding:16px 18px;overflow-y:auto;max-height:calc(86vh - 60px)}
+.prov{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.prov h3{font-size:1rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.prov label{font-size:.82rem;color:var(--muted);display:block;margin:8px 0 3px}
+.prov input,.prov select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-family:inherit;font-size:.9rem;outline:none}
+.prov input:focus,.prov select:focus{border-color:var(--navy)}
+.mini{background:var(--bg);border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.8rem;padding:6px 12px;cursor:pointer;color:var(--navy);font-weight:700;margin-top:8px}
+.pstatus{font-size:.78rem;margin-top:6px;min-height:1.2em}
+.pstatus.ok{color:var(--ok)} .pstatus.bad{color:var(--bad)}
+.dlg-body label.lbl{font-size:.9rem;font-weight:700;display:block;margin:12px 0 4px}
+.dlg-body select.full{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-family:inherit;font-size:.9rem}
+.save{width:100%;background:var(--navy);color:#fff;border:none;font-family:inherit;font-weight:800;font-size:1rem;padding:12px;border-radius:12px;cursor:pointer;margin-top:16px}
+.clearkeys{width:100%;background:none;border:1px solid #f3c2c2;color:var(--bad);font-family:inherit;font-size:.85rem;padding:8px;border-radius:12px;cursor:pointer;margin-top:10px}
+.secretnote{font-size:.78rem;color:var(--muted);background:var(--bg);border-radius:10px;padding:9px 11px;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:.75rem;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div>
+      <h1>مجلس الذكاء</h1>
+      <p>سؤال واحد… نقاش بين النماذج… خلاصة واحدة</p>
+    </div>
+    <button class="gear" id="openSettings" aria-label="الإعدادات">⚙️</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice" id="keyNotice">
+    لم تُدخل مفاتيح النماذج بعد. الموقع مجاني ويحتاج مفتاحين مجانيين (جيميني وجروك) يُدخلان مرة واحدة فقط وتبقى محفوظة على جهازك.
+    <br><button id="noticeSettings">فتح الإعدادات لإدخال المفاتيح</button>
+  </div>
+
+  <div class="ask">
+    <textarea id="question" placeholder="اكتب سؤالك هنا… مثال: ما أفضل طريقة لتسويق متجر صغير في قرية؟"></textarea>
+    <div class="row">
+      <button class="btn" id="askBtn">اسأل المجلس</button>
+    </div>
+    <div class="hint" id="activeModels"></div>
+  </div>
+
+  <div class="status" id="statusLine"></div>
+  <div id="results"></div>
+
+  <footer>مجلس الذكاء — إجابات النماذج قد تحتمل الخطأ، راجع المعلومات المهمة بنفسك.</footer>
+</div>
+
+<dialog id="settingsDlg">
+  <div class="dlg-head">
+    <span>الإعدادات</span>
+    <button id="closeSettings" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="dlg-body" id="settingsBody">
+    <div id="provSettings"></div>
+
+    <label class="lbl" for="roundsSel">عدد جولات النقاش</label>
+    <select class="full" id="roundsSel">
+      <option value="1">جولة واحدة (إجابات فقط — الأسرع)</option>
+      <option value="2" selected>جولتان (إجابات + رد كل نموذج على الآخر)</option>
+      <option value="3">ثلاث جولات (نقاش أعمق — أبطأ)</option>
+    </select>
+
+    <label class="lbl" for="sumSel">من يكتب الخلاصة النهائية؟</label>
+    <select class="full" id="sumSel"></select>
+
+    <button class="save" id="saveSettings">حفظ الإعدادات</button>
+    <button class="clearkeys" id="clearKeys">مسح المفاتيح من هذا الجهاز</button>
+
+    <div class="secretnote">
+      المفاتيح تُحفظ في متصفح جهازك فقط ولا تظهر في كود الموقع ولا تُرسل لأي جهة غير موقع Google أو Groq الرسمي عند طرح السؤال. لا ترسل مفاتيحك لأي شخص في واتساب.
+    </div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* ================== مزوّدو النماذج ==================
+   لإضافة نموذج جديد لاحقاً (DeepSeek / Claude / OpenAI):
+   أضف كائناً جديداً هنا بنفس الشكل، وسيظهر تلقائياً في الإعدادات والنقاش. */
+const PROVIDERS = [
+  {
+    id: 'gemini',
+    name: 'جيميني',
+    company: 'Google',
+    color: '#1a73e8',
+    keyLabel: 'مفتاح Gemini',
+    keySite: 'من aistudio.google.com (مجاني)',
+    async listModels(key){
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {headers:{'x-goog-api-key':key}});
+      const data = await res.json();
+      if(!res.ok) throw new Error((data.error&&data.error.message)||'HTTP '+res.status);
+      return (data.models||[])
+        .filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent'))
+        .map(m=>({id:m.name.replace('models/',''), label:(m.displayName||m.name)}));
+    },
+    preferDefault(list){
+      const f = list.find(m=>/flash/i.test(m.id)) || list[0];
+      return f ? f.id : '';
+    },
+    async ask(key, model, prompt){
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-goog-api-key':key},
+        body: JSON.stringify({
+          contents:[{role:'user', parts:[{text:prompt}]}],
+          generationConfig:{maxOutputTokens:2048, temperature:0.7}
+        })
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error((data.error&&data.error.message)||'HTTP '+res.status);
+      const parts = (data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts)||[];
+      const text = parts.map(p=>p.text||'').join('').trim();
+      if(!text) throw new Error('empty');
+      return text;
+    }
+  },
+  {
+    id: 'groq',
+    name: 'جروك',
+    company: 'Groq',
+    color: '#f55036',
+    keyLabel: 'مفتاح Groq',
+    keySite: 'من console.groq.com (مجاني)',
+    async listModels(key){
+      const res = await fetch('https://api.groq.com/openai/v1/models', {headers:{'Authorization':'Bearer '+key}});
+      const data = await res.json();
+      if(!res.ok) throw new Error((data.error&&data.error.message)||'HTTP '+res.status);
+      return (data.data||[]).map(m=>({id:m.id, label:m.id}));
+    },
+    preferDefault(list){
+      const f = list.find(m=>/llama-3\.3|gpt-oss|llama/i.test(m.id)) || list[0];
+      return f ? f.id : '';
+    },
+    async ask(key, model, prompt){
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+        body: JSON.stringify({
+          model: model,
+          messages:[{role:'user', content:prompt}],
+          max_tokens:1500,
+          temperature:0.7
+        })
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error((data.error&&data.error.message)||'HTTP '+res.status);
+      const text = (data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content||'').trim();
+      if(!text) throw new Error('empty');
+      return text;
+    }
+  }
+];
+
+/* ================== الإعدادات ================== */
+const SKEY = 'majlis.settings.v1';
+const DEMO = new URLSearchParams(location.search).has('demo');
+
+function loadSettings(){
+  try{
+    const s = JSON.parse(localStorage.getItem(SKEY)||'{}');
+    return {keys:s.keys||{}, models:s.models||{}, rounds:s.rounds||2, summarizer:s.summarizer||'gemini'};
+  }catch(e){ return {keys:{}, models:{}, rounds:2, summarizer:'gemini'}; }
+}
+function saveSettings(s){ localStorage.setItem(SKEY, JSON.stringify(s)); }
+
+const $ = id => document.getElementById(id);
+const dlg = $('settingsDlg');
+
+function explainError(msg){
+  msg = String(msg||'');
+  if(/API key not valid|invalid_api_key|invalid api key|401|403|permission/i.test(msg)) return 'المفتاح غير صحيح. تأكد من نسخه كاملاً في الإعدادات (⚙️).';
+  if(/429|quota|rate.?limit|resource.?exhausted/i.test(msg)) return 'وصل هذا النموذج لحد الاستخدام المجاني مؤقتاً. انتظر دقيقة وجرب مرة أخرى.';
+  if(/failed to fetch|network|load failed/i.test(msg)) return 'مشكلة في الاتصال بالإنترنت. تحقق من الشبكة وجرب مرة أخرى.';
+  if(/model.*not found|does not exist|404/i.test(msg)) return 'اسم النموذج غير صحيح. افتح الإعدادات واضغط "جلب النماذج" ثم اختر نموذجاً من القائمة.';
+  if(msg==='empty') return 'النموذج لم يرجع إجابة. جرب مرة أخرى.';
+  return 'حدث خطأ غير متوقع. جرب مرة أخرى، وإن تكرر افتح الإعدادات وراجع المفتاح والنموذج.';
+}
+
+function buildSettingsUI(){
+  const s = loadSettings();
+  const box = $('provSettings');
+  box.innerHTML = '';
+  PROVIDERS.forEach(p=>{
+    const div = document.createElement('div');
+    div.className = 'prov';
+    div.innerHTML =
+      '<h3><span class="dot" style="width:11px;height:11px;border-radius:50%;background:'+p.color+';display:inline-block"></span>'+p.name+' <span style="font-weight:400;font-size:.78rem;color:var(--muted)">'+p.company+'</span></h3>'+
+      '<label>'+p.keyLabel+' <span style="color:var(--muted)">('+p.keySite+')</span></label>'+
+      '<input type="password" id="key_'+p.id+'" placeholder="الصق المفتاح هنا" autocomplete="off" dir="ltr">'+
+      '<label>النموذج</label>'+
+      '<select id="model_'+p.id+'"><option value="">— اضغط "جلب النماذج" بعد إدخال المفتاح —</option></select>'+
+      '<button class="mini" id="fetch_'+p.id+'">جلب النماذج المتاحة</button>'+
+      '<div class="pstatus" id="pstatus_'+p.id+'"></div>';
+    box.appendChild(div);
+    $('key_'+p.id).value = s.keys[p.id]||'';
+    if(s.models[p.id]){
+      const sel = $('model_'+p.id);
+      sel.innerHTML = '<option value="'+s.models[p.id]+'">'+s.models[p.id]+'</option>';
+      sel.value = s.models[p.id];
+    }
+    $('fetch_'+p.id).onclick = async ()=>{
+      const key = $('key_'+p.id).value.trim();
+      const st = $('pstatus_'+p.id);
+      if(!key){ st.className='pstatus bad'; st.textContent='أدخل المفتاح أولاً ثم اضغط جلب النماذج.'; return; }
+      st.className='pstatus'; st.textContent='جاري الجلب…';
+      try{
+        const list = await p.listModels(key);
+        const sel = $('model_'+p.id);
+        sel.innerHTML = '';
+        list.forEach(m=>{ const o=document.createElement('option'); o.value=m.id; o.textContent=m.label; sel.appendChild(o); });
+        const cur = s.models[p.id];
+        sel.value = (cur && list.some(m=>m.id===cur)) ? cur : p.preferDefault(list);
+        st.className='pstatus ok'; st.textContent='تم الجلب: '+list.length+' نموذجاً. اخترت لك: '+sel.value;
+      }catch(e){
+        st.className='pstatus bad'; st.textContent=explainError(e.message);
+      }
+    };
+  });
+  $('roundsSel').value = String(s.rounds||2);
+  const sum = $('sumSel');
+  sum.innerHTML = '';
+  PROVIDERS.forEach(p=>{ const o=document.createElement('option'); o.value=p.id; o.textContent=p.name+' ('+p.company+')'; sum.appendChild(o); });
+  sum.value = s.summarizer || 'gemini';
+}
+
+function refreshActiveModels(){
+  const s = loadSettings();
+  const parts = PROVIDERS.map(p=>{
+    const ok = s.keys[p.id];
+    return p.name+': '+(ok ? (s.models[p.id]||'— اختر النموذج من الإعدادات —') : 'بدون مفتاح');
+  });
+  $('activeModels').textContent = parts.join(' • ');
+  const ready = PROVIDERS.every(p=>s.keys[p.id] && s.models[p.id]);
+  $('keyNotice').classList.toggle('show', !ready);
+}
+
+$('openSettings').onclick = ()=>{ buildSettingsUI(); dlg.showModal(); };
+$('noticeSettings').onclick = ()=>{ buildSettingsUI(); dlg.showModal(); };
+$('closeSettings').onclick = ()=>dlg.close();
+
+$('saveSettings').onclick = ()=>{
+  const s = loadSettings();
+  PROVIDERS.forEach(p=>{
+    const k = $('key_'+p.id).value.trim();
+    if(k) s.keys[p.id] = k; else delete s.keys[p.id];
+    const m = $('model_'+p.id).value;
+    if(m) s.models[p.id] = m; else delete s.models[p.id];
+  });
+  s.rounds = parseInt($('roundsSel').value,10)||2;
+  s.summarizer = $('sumSel').value;
+  saveSettings(s);
+  refreshActiveModels();
+  dlg.close();
+};
+
+$('clearKeys').onclick = ()=>{
+  localStorage.removeItem(SKEY);
+  buildSettingsUI();
+  refreshActiveModels();
+};
+
+/* ================== عرض البطاقات ================== */
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text!==undefined) e.textContent = text;
+  return e;
+}
+function makeCard(p, model){
+  const card = el('div','card loading');
+  card.style.borderTopColor = p.color;
+  const who = el('div','who');
+  const dot = el('span','dot'); dot.style.background = p.color;
+  who.appendChild(dot);
+  who.appendChild(el('span','name',p.name));
+  who.appendChild(el('span','model',model||''));
+  const body = el('div','body');
+  const sp = el('span','spinner'); body.appendChild(sp);
+  body.appendChild(document.createTextNode('يفكر…'));
+  card.appendChild(who); card.appendChild(body);
+  return {card, body};
+}
+function fillCard(slot, text){
+  slot.card.classList.remove('loading');
+  slot.body.textContent = text;
+}
+function failCard(slot, msg){
+  slot.card.classList.remove('loading');
+  slot.card.classList.add('error');
+  slot.body.textContent = msg;
+}
+function setStatus(t){
+  const st = $('statusLine');
+  if(t){ st.textContent = t; st.classList.add('show'); }
+  else st.classList.remove('show');
+}
+
+/* ================== النقاش ================== */
+const DEMO_ANSWERS = {
+  gemini: 'أنصح بالبدء من مجموعات واتساب الخاصة بالقرية لأنها الأقرب للناس. انشر عرضاً بسيطاً وواضحاً مع صورة المنتج والسعر، وحدد وقتاً ثابتاً للتوصيل كل يوم حتى يعرفك الناس ويثقوا بك. بعد أول عشرة زبائن، اطلب منهم ترشيحك لجيرانهم مقابل خصم بسيط.',
+  groq: 'التسويق الأنجع للمتجر الصغير هو الكلام الشخصي: توصيل سريع ومعاملة طيبة تجعل الزبون يتكلم عنك. ابدأ بعرض "التوصيل مجاني لأول طلب" وانشره في حالات واتساب ومجموعات القرية. ثم اجمع أرقام الزبائن وأرسل لهم المنتجات الجديدة أسبوعياً دون إزعاج.'
+};
+const DEMO_REPLIES = {
+  gemini: 'أتفق مع جروك في أن الثقة أهم من الإعلان. لكن أضيف أن الوقت الثابت للتوصيل وحده لا يكفي: يجب قياس النتيجة. سجّل كل يوم عدد الطلبات ومصدرها، وبعد أسبوعين ضع جهدك في القناة التي جاء منها أكبر عدد، سواء كانت المجموعات أم الترشيح الشخصي.',
+  groq: 'كلام جيميني عن البدء بمجموعات واتساب صحيح، لكن أحذر من الإفراط في النشر داخل المجموعات لأنه يضايق الناس ويحرق صورتك. رسالة واحدة واضحة في الأسبوع مع عرض حقيقي أفضل من عشر رسائل. وأدعم فكرة خصم الترشيح لأنها أرخص إعلان ممكن.'
+};
+const DEMO_SUMMARY = 'الخلاصة المتفق عليها بين النموذجين: ابدأ من واتساب لأنه مكان أهلك، لكن باعتدال — رسالة أسبوعية واضحة مع عرض حقيقي (مثل التوصيل المجاني لأول طلب)، والتزم بموعد توصيل ثابت. بعدها اجعل زبائنك الأوائل هم مسوّقوك عبر خصم الترشيح، وسجّل يومياً عدد الطلبات ومصدرها حتى تعرف أين تضع جهدك. الاختلاف الوحيد كان في كثافة النشر داخل المجموعات، والرأي الأسلم هو الاعتدال.';
+
+function basePrompt(q){
+  return 'أنت عضو في مجلس نقاش بين نماذج ذكاء اصطناعي.\n\nالسؤال: '+q+'\n\nأجب عن السؤال باللغة العربية بشكل واضح وعملي ومختصر (حوالي 150 كلمة).';
+}
+function discussPrompt(q, ownPrev, others){
+  let t = 'أنت عضو في مجلس نقاش بين نماذج ذكاء اصطناعي.\n\nالسؤال: '+q+'\n\nإجابتك السابقة:\n'+ownPrev+'\n\n';
+  others.forEach(o=>{ t += 'إجابة '+o.name+':\n'+o.text+'\n\n'; });
+  t += 'ردّ على إجابة النموذج الآخر بالعربية وباختصار (حوالي 150 كلمة): بماذا تتفق معه؟ وبماذا تختلف؟ وما الذي فاته؟ ثم قدّم إجابتك المحسّنة النهائية.';
+  return t;
+}
+function summaryPrompt(q, rounds){
+  let t = 'السؤال: '+q+'\n\nدار النقاش التالي بين عدة نماذج ذكاء اصطناعي:\n\n';
+  rounds.forEach((r,i)=>{
+    t += '— الجولة '+(i+1)+' —\n';
+    r.forEach(a=>{ t += a.name+':\n'+a.text+'\n\n'; });
+  });
+  t += 'لخّص هذا النقاش في إجابة نهائية واحدة بالعربية (حوالي 200 كلمة) تفيد صاحب السؤال مباشرة: ابدأ بالخلاصة المتفق عليها، ثم اذكر أهم نقاط الاختلاف إن وُجدت.';
+  return t;
+}
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+async function providerAsk(p, key, model, prompt){
+  if(DEMO){
+    await sleep(900 + Math.random()*900);
+    return DEMO_ANSWERS[p.id] || DEMO_ANSWERS.gemini;
+  }
+  return p.ask(key, model, prompt);
+}
+
+let asking = false;
+async function runDiscussion(){
+  if(asking) return;
+  const q = $('question').value.trim();
+  if(!q){ $('question').focus(); return; }
+  const s = loadSettings();
+  if(!DEMO){
+    const missing = PROVIDERS.filter(p=>!s.keys[p.id] || !s.models[p.id]);
+    if(missing.length){
+      $('keyNotice').classList.add('show');
+      buildSettingsUI(); dlg.showModal();
+      return;
+    }
+  }
+  asking = true;
+  const btn = $('askBtn'); btn.disabled = true; btn.textContent = 'المجلس منعقد…';
+  $('results').innerHTML = '';
+  const roundsData = [];
+
+  try{
+    /* الجولة 1 */
+    setStatus('سؤالك طاير للنماذج… الجولة الأولى');
+    const t1 = el('div','round-title','الجولة الأولى: الإجابات');
+    $('results').appendChild(t1);
+    const slots1 = {};
+    PROVIDERS.forEach(p=>{
+      const slot = makeCard(p, DEMO?'demo':s.models[p.id]);
+      slots1[p.id] = slot;
+      $('results').appendChild(slot.card);
+    });
+    const r1 = await Promise.all(PROVIDERS.map(async p=>{
+      try{
+        const text = await providerAsk(p, s.keys[p.id], s.models[p.id], basePrompt(q));
+        fillCard(slots1[p.id], text);
+        return {id:p.id, name:p.name, text};
+      }catch(e){
+        failCard(slots1[p.id], explainError(e.message));
+        return null;
+      }
+    }));
+    let alive = r1.filter(Boolean);
+    if(alive.length) roundsData.push(alive);
+    if(!alive.length){ setStatus(''); throw new Error('all-failed'); }
+
+    /* جولات النقاش */
+    const totalRounds = DEMO ? 2 : (s.rounds||2);
+    for(let round=2; round<=totalRounds && alive.length>1; round++){
+      setStatus('جولة النقاش '+round+': كل نموذج يرد على الآخر…');
+      const t = el('div','round-title','جولة النقاش '+round);
+      $('results').appendChild(t);
+      const slots = {};
+      const prev = alive;
+      const aliveProviders = PROVIDERS.filter(p=>prev.some(a=>a.id===p.id));
+      aliveProviders.forEach(p=>{
+        const slot = makeCard(p, DEMO?'demo':s.models[p.id]);
+        slots[p.id] = slot;
+        $('results').appendChild(slot.card);
+      });
+      const rr = await Promise.all(aliveProviders.map(async p=>{
+        const own = prev.find(a=>a.id===p.id);
+        const others = prev.filter(a=>a.id!==p.id);
+        try{
+          let text;
+          if(DEMO){ await sleep(900+Math.random()*900); text = DEMO_REPLIES[p.id]||DEMO_REPLIES.gemini; }
+          else text = await p.ask(s.keys[p.id], s.models[p.id], discussPrompt(q, own.text, others));
+          fillCard(slots[p.id], text);
+          return {id:p.id, name:p.name, text};
+        }catch(e){
+          failCard(slots[p.id], explainError(e.message));
+          return own; /* نحتفظ بإجابته السابقة في النص */
+        }
+      }));
+      alive = rr.filter(Boolean);
+      if(alive.length) roundsData.push(alive);
+    }
+
+    /* الخلاصة */
+    setStatus('كتابة الخلاصة النهائية…');
+    const st = el('div','round-title','الخلاصة النهائية');
+    $('results').appendChild(st);
+    const sumP = PROVIDERS.find(p=>p.id===s.summarizer && alive.some(a=>a.id===p.id))
+              || PROVIDERS.find(p=>alive.some(a=>a.id===p.id));
+    const slot = makeCard(sumP, DEMO?'demo':s.models[sumP.id]);
+    slot.card.classList.add('summary');
+    slot.card.style.borderTopColor = 'var(--gold)';
+    slot.card.querySelector('.name').textContent = 'الخلاصة (بواسطة '+sumP.name+')';
+    $('results').appendChild(slot.card);
+    try{
+      let text;
+      if(DEMO){ await sleep(1200); text = DEMO_SUMMARY; }
+      else text = await sumP.ask(s.keys[sumP.id], s.models[sumP.id], summaryPrompt(q, roundsData));
+      fillCard(slot, text);
+      const cp = el('button','copybtn','نسخ الخلاصة');
+      cp.onclick = async ()=>{
+        try{ await navigator.clipboard.writeText(text); cp.textContent='تم النسخ ✓'; }
+        catch(e){ cp.textContent='تعذر النسخ'; }
+        setTimeout(()=>cp.textContent='نسخ الخلاصة', 2000);
+      };
+      slot.card.appendChild(cp);
+    }catch(e){
+      failCard(slot, explainError(e.message));
+    }
+    setStatus('');
+    slot.card.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }catch(e){
+    setStatus('');
+    if(e.message!=='all-failed') alert(e.message);
+  }
+  asking = false;
+  btn.disabled = false; btn.textContent = 'اسأل المجلس';
+}
+
+$('askBtn').onclick = runDiscussion;
+$('question').addEventListener('keydown', e=>{
+  if(e.key==='Enter' && (e.ctrlKey||e.metaKey)) runDiscussion();
+});
+
+refreshActiveModels();
+</script>
+</body>
+</html>
