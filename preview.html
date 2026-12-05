@@ -833,6 +833,8 @@ footer{background:#0A2C61!important;border-radius:0!important}
 .dfoot{box-shadow:none!important;border-top:1px solid #dde3ee}
 body{background:#f4f6fa}
 .deliv{border-radius:6px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.2)!important}.bdots button{height:7px!important;min-height:0!important;padding:0!important;box-shadow:none!important}
+#grid .cardcounter span{color:#fff!important;flex:1;text-align:center;font-size:17px}.deliv[hidden]{display:none!important}
 </style>
+<script>(function(){var d=document.querySelector('.deliv');if(!d)return;d.hidden=true;fetch('homepage.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(h){var t=h&&h.deliveryText;if(t){d.textContent=t;d.hidden=false}}).catch(function(){})})();</script>
 </body>
 </html>
