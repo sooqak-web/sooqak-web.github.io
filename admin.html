@@ -642,5 +642,4 @@ var next=Object.assign({},homepage);if(t)next.deliveryText=t;else delete next.de
 putFile('homepage.json',b64enc(JSON.stringify(next,null,1)),'update delivery text',homepageSha).then(function(j){homepageSha=j.content.sha;homepage=next;toast(t?'تم الحفظ ✓ يظهر الشريط بعد تحديث الموقع':'تم الحفظ ✓ الشريط مخفي','ok',6000)}).catch(function(e){toast('لم يتم الحفظ. حدّث الصفحة وحاول ثانية. '+(e.message||''),'err',8000)}).then(function(){busy=false;btn.disabled=false})}})();
 </script>
 
-</body>
- </html>
+</body></html>
