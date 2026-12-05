@@ -683,6 +683,109 @@ function checkout(){if(checkoutBusy||orderOpening)return;var before=grand(),disc
 
 var SECTION_BANNER=null,SECTION_BANNERS=null,ALL_IMAGE=null;
 function renderSectionBanner(){var el=$('sectionBanner'),b=SECTION_BANNER,m=b&&MERCHANTS.find(function(m){return m.id===b.merchantId});if(!b||!b.enabled||!b.image||!b.title||!m||!badgeActive(b.until)){el.hidden=true;el.innerHTML='';return}el.innerHTML='<div class="bannertext"><span class="bannercategory">'+esc(m.name)+'</span><h2>'+esc(b.title)+'</h2>'+(b.subtitle?'<p>'+esc(b.subtitle)+'</p>':'')+'<button type="button">'+esc(b.buttonText||'تصفح القسم')+' ←</button></div><img src="'+esc(b.image)+'" alt="'+esc(m.name)+'">';el.hidden=false;el.querySelector('img').onerror=function(){el.hidden=true};el.querySelector('button').onclick=function(){activeCat=b.merchantId;activeSub='';query='';$('q').value='';$('clr').style.display='none';renderChips();renderGrid();$('categoryTitle').scrollIntoView({behavior:'smooth',block:'start'})}}
+fetch('homepage.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){SECTION_BANNER=d.banner||null;SECTION_BANNERS=(d.banners&&d.banners.length)?d.banners:null;ALL_IMAGE=d.allImage||null;ORDER_CFG=d.orderCode||null;renderSectionBanner();renderChips()}).catch(function(){});
+setInterval(renderSectionBanner,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)renderSectionBanner()});
+try{if(!sessionStorage.getItem("sooqak_counted")){sessionStorage.setItem("sooqak_counted","1");counterHit("site-visits").catch(function(){});counterHit("visits-"+new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Khartoum"})).catch(function(){})}}catch(e){}
+</script>
+<script>setInterval(function(){var t=document.getElementById('tot');var b=document.getElementById('checkout');if(!t||!b)return;var s=b.querySelector('.cktot');if(!s){s=document.createElement('span');s.className='cktot';b.appendChild(s)}var v=' \u00b7 '+t.textContent;if(s.textContent!==v)s.textContent=v;},400);</script>
+<script>var n=document.createElement('nav');n.className='bnav';
+n.innerHTML='<a class="on" href="#"><span class="ic">\u{1F3E0}</span>الرئيسية</a><a href="#" id="bnCats"><span class="ic">\u{1F5C2}</span>الأقسام</a><a href="#" id="bnCart"><span class="ic">\u{1F6D2}</span>السلة</a><a href="https://wa.me/249115079683" target="_blank" rel="noopener"><span class="ic">\u{1F4AC}</span>واتساب</a>';
+document.body.appendChild(n);
+document.getElementById('bnCart').onclick=function(e){e.preventDefault();document.getElementById('cartFloat').click()};
+document.getElementById('bnCats').onclick=function(e){e.preventDefault();openCats()};</script>
+<script>
+var CAT_TINTS=["#eaf3ff","#fdeee2","#e8f7ee","#f4ebfd","#fff6dd","#e5f6fb","#fdeaf0","#eef0ff"];
+function catProducts(mid){return PRODUCTS.filter(function(p){return p.merchantId===mid}).length}
+function renderCatsPage(q){q=(q||'').trim();var nq=norm(q);
+var list=(MERCHANTS||[]).filter(function(m){return !nq||norm(m.name).indexOf(nq)!==-1||(SUBCATEGORIES||[]).some(function(x){return x.merchantId===m.id&&norm(x.name).indexOf(nq)!==-1})});
+$('catsCount').textContent=toAr(list.length)+' قسم';
+$('catsGrid').innerHTML=list.map(function(m,i){var inner=m.image?'<img loading="lazy" src="'+esc(m.image)+'" alt="" onerror="this.style.display=\'none\'">':shopIcon(m.icon||categoryIcon(m.name),esc(m.emoji||"🏪"));var n=catProducts(m.id);return '<button type="button" class="catcard" data-c="'+esc(m.id)+'"><span class="cem" style="background:'+CAT_TINTS[i%CAT_TINTS.length]+'">'+inner+'</span><span class="cname">'+esc(m.name)+'</span><span class="ccount">'+toAr(n)+' منتج</span></button>'}).join('')||'<div class="catsempty">ما لقينا قسم بهذا الاسم 🔍</div>'}
+function openCats(fromPop){renderCatsPage($('catsQ').value);$("pCats").classList.add("open");$("pCats").scrollTop=0;document.body.style.overflow="hidden";if(location.hash!=="#cats"&&!fromPop)history.pushState({v:"cats"},"","#cats")}
+$("catsBack").onclick=function(){if(location.hash)history.back();else closePages(true)};
+$("catsQ").addEventListener("input",function(){renderCatsPage(this.value)});
+$("catsGrid").addEventListener("click",function(e){var b=e.target.closest('.catcard');if(!b)return;activeCat=b.getAttribute('data-c');activeSub='';query='';$('q').value='';$('clr').style.display='none';closePages(true);renderChips();renderGrid();$('categoryTitle').scrollIntoView({behavior:'smooth'})});
+if(location.hash==="#cats")openCats(true);
+</script>
+<script>var d=document.createElement('div');d.className='deliv';d.innerHTML='\u{1F4CD} التوصيل لـ: <b>اختار منطقتك</b><small>\u{1F556} من ٧ الصباح لـ ٦ المساء</small>';document.querySelector('header .wrap').appendChild(d);</script>
+<script>var a=document.createElement('a');a.className='fbtn';a.href='https://wa.me/249115079683';a.target='_blank';a.rel='noopener';a.textContent='تواصل معنا واتساب \u{1F4AC}';document.querySelector('footer').appendChild(a);</script>
+<style>body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}</style><style id="bcar">
+#sectionBanner.sectionbanner{display:block!important;min-height:0!important;gap:0!important;background:transparent!important;border:0!important}
+.bcarview{overflow:hidden}
+.bcartrack{display:flex;transition:transform .45s ease;direction:ltr}
+.bcarslide{flex:0 0 100%;direction:rtl}
+.bcarimg{display:block;width:100%;height:150px;object-fit:cover;border-radius:18px;box-shadow:0 4px 14px rgba(10,44,97,.12)}
+.bcarinfo{display:flex;align-items:center;gap:10px;padding:9px 4px 0}
+.bcarinfo h2{font-size:16px;margin:0;flex:1;min-width:0;color:#0A2C61;font-weight:800}
+.bcartag{font-size:10.5px;font-weight:700;color:#0A2C61;background:#e3efff;border-radius:10px;padding:3px 9px;flex:none}
+.bcarinfo button{flex:none;padding:8px 18px;font-size:12px;border-radius:18px;background:#0A2C61;color:#fff;border:0;font-family:inherit;font-weight:700;cursor:pointer}
+.bdots{display:flex;justify-content:center;gap:5px;padding:9px 0 0}
+.bdots button{width:7px;height:7px;border-radius:50%;border:0;background:#c3d6ef;padding:0;cursor:pointer;transition:all .3s}
+.bdots button.on{background:#0A2C61;width:18px;border-radius:4px}
+.adslink{display:inline-block;margin-top:12px;font-size:11px;color:#8aa0c4;text-decoration:underline}
+</style>
+<script>
+(function(){
+var KEY='sooqak_banners_preview';
+window.__bcarIdx=0;window.__bcarTimer=null;window.__bcarN=0;
+function getBanners(){if(window.SECTION_BANNERS&&SECTION_BANNERS.length)return SECTION_BANNERS.slice();if(window.SECTION_BANNER&&SECTION_BANNER.image)return [SECTION_BANNER];return []}
+function valid(b){if(!b||!b.image||!b.title||b.enabled===false)return false;if(typeof badgeActive==='function'&&b.until&&!badgeActive(b.until))return false;return true}
+function show(i){var n=window.__bcarN;if(!n)return;window.__bcarIdx=((i%n)+n)%n;
+var t=document.querySelector('.bcartrack');if(t)t.style.transform='translateX(-'+(window.__bcarIdx*100)+'%)';
+var ds=document.querySelectorAll('.bdots button');for(var j=0;j<ds.length;j++){ds[j].className=(window.__bcarIdx===j)?'on':''}}
+function restart(){if(window.__bcarTimer)clearInterval(window.__bcarTimer);if(window.__bcarN>1){window.__bcarTimer=setInterval(function(){show(window.__bcarIdx+1)},7000)}}
+window.renderSectionBanner=function(){
+var el=$('sectionBanner');var list=getBanners().filter(valid);
+if(!list.length){el.hidden=true;el.innerHTML='';return}
+el.hidden=false;window.__bcarN=list.length;if(window.__bcarIdx>=list.length)window.__bcarIdx=0;
+var h='<div class="bcarview"><div class="bcartrack">';
+list.forEach(function(b){var m=MERCHANTS.find(function(x){return x.id===b.merchantId});
+h+='<div class="bcarslide"><img class="bcarimg" src="'+esc(b.image)+'" alt="'+esc(b.title)+'">';
+h+='<div class="bcarinfo">'+(m?'<span class="bcartag">'+esc(m.name)+'</span>':'')+'<h2>'+esc(b.title)+'</h2>';
+h+='<button type="button" data-m="'+esc(b.merchantId||'')+'">'+esc(b.buttonText||'تصفح القسم')+' ←</button></div></div>'});
+h+='</div></div>';
+if(list.length>1){h+='<div class="bdots">';for(var j=0;j<list.length;j++){h+='<button type="button" data-i="'+j+'" aria-label="إعلان '+(j+1)+'"></button>'}h+='</div>'}
+el.innerHTML=h;
+var view=el.querySelector('.bcarview');
+var btns=el.querySelectorAll('.bcarinfo button');
+btns.forEach(function(btn){btn.onclick=function(){var mid=this.getAttribute('data-m');if(mid){activeCat=mid;activeSub='';query='';$('q').value='';$('clr').style.display='none';renderChips();renderGrid();$('categoryTitle').scrollIntoView({behavior:'smooth',block:'start'})}}});
+var dots=el.querySelectorAll('.bdots button');
+dots.forEach(function(d){d.onclick=function(){show(parseInt(this.getAttribute('data-i')));restart()}});
+var sx=0;
+view.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+view.addEventListener('touchend',function(e){var dx=sx-e.changedTouches[0].clientX;if(Math.abs(dx)>40){show(window.__bcarIdx+(dx>0?1:-1));restart()}},{passive:true});
+show(window.__bcarIdx);restart()};
+renderSectionBanner();
+var __rb=false;
+new MutationObserver(function(){if(__rb)return;var el=document.getElementById('sectionBanner');if(el&&!el.hidden&&!el.querySelector('.bcarview')){__rb=true;renderSectionBanner();__rb=false}}).observe(document.getElementById('sectionBanner'),{childList:true});
+})();
+</script>
+
+<style id="sooqakV2">
+/* Sooqak v2 - cleaner storefront, preview only (28 Nov 2026) */
+#grid .card{background:#fff;border:1px solid #e4e9f3;border-radius:18px;box-shadow:0 2px 8px rgba(10,44,97,.06)}
+#grid .ph{background:#f7f9fc;padding:12px}
+#grid .ph img{border-radius:12px}
+#grid .info{background:#fff}
+#grid .price{background:transparent;color:var(--navy);padding:0;font-size:1.1rem;border-radius:0;font-weight:800}
+#grid .price small{color:var(--muted);font-weight:600}
+#grid .oldprice{color:#9aa5bb}
+#grid .add,#grid .cardcounter{border-radius:12px;background:#0A2C61}
+#grid .add:active{transform:scale(.98)}
+.sec h2{font-size:1.3rem;position:relative;padding-inline-start:13px}
+.sec h2:before{content:"";position:absolute;inset-inline-start:0;top:3px;bottom:3px;width:4px;border-radius:4px;background:var(--gold)}
+.search input{border-radius:14px;box-shadow:inset 0 0 0 1.5px #d7e0ef;background:#fff}
+.search input:focus{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.chip{border:1.5px solid #dbe4f2;border-radius:999px}
+.chip.on{box-shadow:0 2px 8px rgba(10,44,97,.25)}
+.sectionbanner{border-radius:24px;box-shadow:0 6px 20px rgba(10,44,97,.10)}
+header{box-shadow:0 2px 10px rgba(10,44,97,.18)}
+.bnav{border-radius:18px 18px 0 0;box-shadow:0 -4px 20px rgba(10,44,97,.10)}
+.toast{border-radius:12px}
+.cartfloat{box-shadow:0 6px 16px rgba(10,44,97,.35)}
+.deal{border-radius:18px}
+#grid .cardcounter span{color:#fff!important;flex:1;text-align:center;font-size:17px}#grid .card.neon{position:relative;border-color:var(--neon)!important;box-shadow:0 0 0 2.5px var(--neon),0 0 14px var(--neon)!important}.neonbadge{position:absolute;top:8px;left:8px;z-index:3;background:#0a2c61;color:#fff;font-size:10px;font-weight:800;line-height:1.6;padding:3px 8px;border-radius:8px;border:1px solid var(--neon);pointer-events:none}.deliv{margin-top:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:6px 12px;font-size:11.5px;font-weight:600;display:flex;gap:6px;align-items:center;flex:0 0 100%;order:9}
+</style>
+<script>(function(){var rg=window.renderGrid;if(typeof rg==='function'){function ne(){try{document.querySelectorAll('#grid .card').forEach(function(el){var p=byId(el.dataset.id),c=p&&p.neon;if(c&&/^#[0-9a-f]{6}$/i.test(c)){el.classList.add('neon');el.style.setProperty('--neon',c);if(!el.querySelector('.neonbadge')){var b=document.createElement('span');b.className='neonbadge';b.textContent='أفضل سعر';el.appendChild(b)}}})}catch(e){}}window.renderGrid=function(){var r=rg.apply(this,arguments);ne();return r};ne()}
 var dv=document.querySelector('.deliv');if(dv){dv.hidden=true;fetch('homepage.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(h){var t=h&&h.deliveryText;if(t){dv.textContent=t;dv.hidden=false}}).catch(function(){})}})();</script>
 </body>
 </html>
