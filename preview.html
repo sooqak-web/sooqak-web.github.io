@@ -834,7 +834,9 @@ footer{background:#0A2C61!important;border-radius:0!important}
 body{background:#f4f6fa}
 .deliv{border-radius:6px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.2)!important}.bdots button{height:7px!important;min-height:0!important;padding:0!important;box-shadow:none!important}
 #grid .cardcounter span{color:#fff!important;flex:1;text-align:center;font-size:17px}.deliv[hidden]{display:none!important}
+.card.neon{position:relative;border-color:var(--neon)!important;box-shadow:0 0 0 1.5px var(--neon),0 0 10px color-mix(in srgb,var(--neon) 50%,transparent)!important}.neonbadge{position:absolute;top:8px;left:8px;z-index:3;background:#0a2c61;color:#fff;font-size:10px;font-weight:800;line-height:1.6;padding:3px 8px;border-radius:8px;border:1px solid var(--neon);pointer-events:none}
 </style>
 <script>(function(){var d=document.querySelector('.deliv');if(!d)return;d.hidden=true;fetch('homepage.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(h){var t=h&&h.deliveryText;if(t){d.textContent=t;d.hidden=false}}).catch(function(){})})();</script>
+<script>(function(){var rg=window.renderGrid;if(typeof rg!=='function')return;function ne(){try{document.querySelectorAll('#grid .card').forEach(function(el){var p=byId(el.dataset.id),c=p&&p.neon;if(c&&/^#[0-9a-f]{6}$/i.test(c)){el.classList.add('neon');el.style.setProperty('--neon',c);if(!el.querySelector('.neonbadge')){var b=document.createElement('span');b.className='neonbadge';b.textContent='أفضل سعر';el.appendChild(b)}}})}catch(e){}}window.renderGrid=function(){var r=rg.apply(this,arguments);ne();return r};ne()})();</script>
 </body>
 </html>
