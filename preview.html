@@ -837,9 +837,16 @@ body{background:#f4f6fa}
 <style id="noCatIcons">
 /* Hide the small line icons on category tiles. Tiles that have a real photo (m.image) keep it. */
 .caticon{display:none!important}
-#chips .chip .em:not(:has(img)),#subchips .subtile .em:not(:has(img)),.catcard .cem:not(:has(img)){display:none!important}
+#chips .chip .em:not(:has(img)),#subchips .subtile .em:not(.allem):not(:has(img)),.catcard .cem:not(:has(img)){display:none!important}
 #chips .chip,.catcard{justify-content:center}
 #chips .chip{min-height:54px}
+</style>
+<style id="bigSub">
+/* Subcategory strip: big circles, all the same size (including "الكل في القسم") */
+#subchips .chip.subtile{flex:0 0 104px;width:104px}
+#subchips .subtile .em{width:92px;height:92px}
+#subchips .subtile .em.allem{font-size:20px}
+#subchips .subtile .lbl{font-size:12.5px}
 </style>
 </body>
 </html>
