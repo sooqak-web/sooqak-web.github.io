@@ -46,5 +46,12 @@
   "merchantId": "mmwt9rw3z",
   "name": "قسم الحنة والصبغات",
   "icon": "skincare"
+ },
+ {
+  "id": "smxbwitry",
+  "merchantId": "mmwt9p9zm",
+  "name": "دقيق وحبوب",
+  "icon": "wholesale",
+  "image": "images/sub-mxbwis0z-xhzq9.jpg"
  }
 ]
