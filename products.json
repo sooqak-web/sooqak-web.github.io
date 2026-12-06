@@ -1000,5 +1000,17 @@
   "unit": "",
   "merchantId": "mmwt9rw3z",
   "subcategoryId": "smwx8mbcp"
+ },
+ {
+  "id": "pmxbwkvaw",
+  "name": "دقيق الأول سيقا",
+  "price": "11000",
+  "img": "images/pmxbwkvaw-mxbwkvid.jpg",
+  "cat": "مواد غذائية",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9p9zm",
+  "subcategoryId": "smxbwitry"
  }
 ]
