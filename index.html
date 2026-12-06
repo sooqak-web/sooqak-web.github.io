@@ -787,5 +787,12 @@ header{box-shadow:0 2px 10px rgba(10,44,97,.18)}
 </style>
 <script>(function(){var rg=window.renderGrid;if(typeof rg==='function'){function ne(){try{document.querySelectorAll('#grid .card').forEach(function(el){var p=byId(el.dataset.id),c=p&&p.neon;if(c&&/^#[0-9a-f]{6}$/i.test(c)){el.classList.add('neon');el.style.setProperty('--neon',c);var cont=el.querySelector('.productbadges');if(!cont){cont=document.createElement('div');cont.className='productbadges';el.insertBefore(cont,el.firstChild)}if(!cont.querySelector('.neonbadge')){var b=document.createElement('span');b.className='productbadge neonbadge';b.textContent='أفضل سعر';cont.insertBefore(b,cont.firstChild)}}})}catch(e){}}window.renderGrid=function(){var r=rg.apply(this,arguments);ne();return r};ne()}
 var dv=document.querySelector('.deliv');if(dv){dv.hidden=true;fetch('homepage.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(h){var t=h&&h.deliveryText;if(t){dv.textContent=t;dv.hidden=false}}).catch(function(){})}})();</script>
+<style id="noCatIcons">
+/* Hide the small line icons on category tiles. Tiles that have a real photo (m.image) keep it. */
+.caticon{display:none!important}
+#chips .chip .em:not(:has(img)),#subchips .subtile .em:not(:has(img)),.catcard .cem:not(:has(img)){display:none!important}
+#chips .chip,.catcard{justify-content:center}
+#chips .chip{min-height:54px}
+</style>
 </body>
 </html>
