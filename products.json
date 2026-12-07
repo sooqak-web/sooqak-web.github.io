@@ -1114,5 +1114,41 @@
   "unit": "",
   "merchantId": "mmwt9p9zm",
   "subcategoryId": "smxbx9kpf"
+ },
+ {
+  "id": "pmxdj73p30",
+  "name": "طحنية الوافي 1 كيلو",
+  "price": "42000",
+  "img": "images/pmxdj73p30-mxdj742x.jpg",
+  "cat": "مواد غذائية",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9p9zm",
+  "subcategoryId": "smxbxbw67"
+ },
+ {
+  "id": "pmxdj73p31",
+  "name": "طحنية الوافي 250 جرام",
+  "price": "11000",
+  "img": "images/pmxdj73p31-mxdj78eg.jpg",
+  "cat": "مواد غذائية",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9p9zm",
+  "subcategoryId": "smxbxbw67"
+ },
+ {
+  "id": "pmxdj73p32",
+  "name": "طحينة كوبن",
+  "price": "33000",
+  "img": "images/pmxdj73p32-mxdj7blu.jpg",
+  "cat": "مواد غذائية",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9p9zm",
+  "subcategoryId": "smxbxbw67"
  }
 ]
