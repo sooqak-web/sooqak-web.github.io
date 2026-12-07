@@ -1006,5 +1006,77 @@
   "unit": "",
   "merchantId": "mmwt9p9zm",
   "subcategoryId": "smxbwitry"
+ },
+ {
+  "id": "pmxdivp610",
+  "name": "دقيق قمح الفاخر",
+  "price": "11000",
+  "img": "images/pmxdivp610-mxdivphr.jpg",
+  "cat": "مواد غذائية",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9p9zm",
+  "subcategoryId": "smxbwitry"
+ },
+ {
+  "id": "pmxdivp611",
+  "name": "دقيق زادنا",
+  "price": "17000",
+  "img": "images/pmxdivp611-mxdivtem.jpg",
+  "cat": "مواد غذائية",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9p9zm",
+  "subcategoryId": "smxbwitry"
+ },
+ {
+  "id": "pmxdivp612",
+  "name": "مكرونة نوبو",
+  "price": "4500",
+  "img": "images/pmxdivp612-mxdivwf7.jpg",
+  "cat": "مواد غذائية",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9p9zm",
+  "subcategoryId": "smxbwitry"
+ },
+ {
+  "id": "pmxdivp613",
+  "name": "شعرية نوبو",
+  "price": "4500",
+  "img": "images/pmxdivp613-mxdivzxh.jpg",
+  "cat": "مواد غذائية",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9p9zm",
+  "subcategoryId": "smxbwitry"
+ },
+ {
+  "id": "pmxdivp614",
+  "name": "شعرية بركة السنابل",
+  "price": "5500",
+  "img": "images/pmxdivp614-mxdiw3fu.jpg",
+  "cat": "مواد غذائية",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9p9zm",
+  "subcategoryId": "smxbwitry"
+ },
+ {
+  "id": "pmxdivp615",
+  "name": "مكرونة فرحة",
+  "price": "4500",
+  "img": "images/pmxdivp615-mxdiw9mt.jpg",
+  "cat": "مواد غذائية",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9p9zm",
+  "subcategoryId": "smxbwitry"
  }
 ]
