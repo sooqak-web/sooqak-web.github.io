@@ -1234,5 +1234,17 @@
   "unit": "",
   "merchantId": "mmwt9p9zm",
   "subcategoryId": "smxbx8vir"
+ },
+ {
+  "id": "ptestsw1",
+  "name": "منتج تجربة (يُحذف)",
+  "price": "1000",
+  "img": "",
+  "cat": "بوتيك",
+  "badge": "",
+  "weight": "",
+  "unit": "",
+  "merchantId": "mmwt9rw3z",
+  "subcategoryId": "smwx5kl3g"
  }
 ]
