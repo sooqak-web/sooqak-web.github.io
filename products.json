@@ -1234,17 +1234,5 @@
   "unit": "",
   "merchantId": "mmwt9p9zm",
   "subcategoryId": "smxbx8vir"
- },
- {
-  "id": "ptestgap2",
-  "name": "منتج تجربة ٢ (يُحذف)",
-  "price": "1000",
-  "img": "",
-  "cat": "بوتيك",
-  "badge": "",
-  "weight": "",
-  "unit": "",
-  "merchantId": "mmwt9rw3z",
-  "subcategoryId": "smwx5kl3g"
  }
 ]
