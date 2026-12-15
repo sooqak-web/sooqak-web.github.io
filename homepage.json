@@ -3,8 +3,7 @@
   "enabled": false
  },
  "orderCode": {
-  "prefix": "SQ",
-  "offset": -6
+  "prefix": "SQ"
  },
  "banners": []
 }
