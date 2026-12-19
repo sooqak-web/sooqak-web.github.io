@@ -1,0 +1,33 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>سوقك — نقلنا الموقع</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7f7f5;color:#1d1d1f;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;text-align:center;padding:24px}
+  .box{max-width:420px}
+  h1{font-size:20px;margin:0 0 10px}
+  p{font-size:15px;line-height:1.7;margin:0 0 18px;color:#4a4a4f}
+  a{display:inline-block;background:#0b6b3a;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>سوقك نقل مكانه</h1>
+  <p>الصفحة دي على الموقع القديم. الموقع بقى على عنوان جديد، وهنوديك عليه هسه.</p>
+  <p><a id="go" href="https://sooqak.tiyvs1.workers.dev/">افتح الموقع الجديد</a></p>
+</div>
+<script>
+(function () {
+  var p = location.pathname || "/";
+  if (p.toLowerCase().indexOf("/admin") === 0) return;
+  var target = "https://sooqak.tiyvs1.workers.dev" + p + (location.search || "") + (location.hash || "");
+  var a = document.getElementById("go");
+  if (a) a.setAttribute("href", target);
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
