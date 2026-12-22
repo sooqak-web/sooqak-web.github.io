@@ -5,13 +5,5 @@
  "orderCode": {
   "prefix": "SQ"
  },
- "banners": [],
- "offers": {
-  "ids": [
-   "pmwx7podz0",
-   "pmwx7podz1"
-  ],
-  "title": "عرض تجربة",
-  "subtitle": "سطر تجربة"
- }
+ "banners": []
 }
