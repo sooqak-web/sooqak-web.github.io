@@ -100,13 +100,12 @@
  {
   "id": "smxbxcn2a",
   "merchantId": "mmwt9p9zm",
-  "name": "بهارات وملح",
-  "icon": "spices"
+  "name": "بهارات وملح"
  },
  {
   "id": "smxbxcn2b",
   "merchantId": "mmwt9p9zm",
   "name": "منظفات وعناية",
-  "icon": "cleaning"
+  "image": "/images/sub-my1a6njc-fwsm0.jpg"
  }
 ]
