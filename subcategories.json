@@ -96,5 +96,17 @@
   "name": "بسكويت وحلويات",
   "icon": "skincare",
   "image": "images/sub-mxbxbu7v-x44vo.jpg"
+ },
+ {
+  "id": "smxbxcn2a",
+  "merchantId": "mmwt9p9zm",
+  "name": "بهارات وملح",
+  "icon": "spices"
+ },
+ {
+  "id": "smxbxcn2b",
+  "merchantId": "mmwt9p9zm",
+  "name": "منظفات وعناية",
+  "icon": "cleaning"
  }
 ]
